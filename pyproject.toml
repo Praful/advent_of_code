@@ -6,4 +6,14 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
   "numpy",
-  "matplotlib",]
+  "matplotlib",
+  "pk-utils-shared",
+]
+
+[tool.uv.workspace]
+members = [
+    "shared/python",
+]
+
+[tool.uv.sources]
+pk-utils-shared = { workspace = true, editable = true }
