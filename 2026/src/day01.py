@@ -3,7 +3,7 @@ from math import prod
 
 from utils import aoc_input_file, read_file_str
 
-# Puzzle description: https://adventofcode.com/2026/day/01
+# Puzzle description: https://adventofcode.com/2026/day/1
 
 DEBUG = True
 print_debug = print if DEBUG else lambda *a, **k: None
@@ -33,6 +33,7 @@ def main():
 
     assert (res := part2(test_input)) == 193050, f"Actual: {res}"
     print(f"Part 2 {part2(input)}")  # 445611491
+
 
 if __name__ == "__main__":
     main()
