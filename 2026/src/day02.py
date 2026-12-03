@@ -31,7 +31,7 @@ def steps(start, end):
 
 
 # return furthest color given start and available colors
-def furthest(start, color_count):
+def furthest(start, remaining_colors):
     start_index = COLOR_INDEX[start]
 
     for i in range(MAX_COLORS, 0, -1):
@@ -41,31 +41,31 @@ def furthest(start, color_count):
 
         end_color = INDEX_COLOR[end_index]
 
-        if color_count[end_color] > 0:
+        if remaining_colors[end_color] > 0:
             return i, end_color
 
     raise ValueError(
-        f"No furthest available for {start}; colors available: {color_count}"
+        f"No furthest available for {start}; colors available: {remaining_colors}"
     )
 
 
 def part2(input):
     result = 0
     start = "r"
-    color_count = Counter(input)
+    remaining_colors = Counter(input)
 
     # exhaust the reds
-    result = MAX_COLORS * color_count["r"]
-    color_count["r"] = 0
+    result = MAX_COLORS * remaining_colors["r"]
+    remaining_colors["r"] = 0
 
-    all_used = 1  # keep a count of colors that have no remaining
+    colors_all_used = 1  # keep a count of colors that have no remaining
 
-    while all_used < len(color_count):
-        steps, start = furthest(start, color_count)
+    while colors_all_used < len(remaining_colors):
+        steps, start = furthest(start, remaining_colors)
         result += steps
-        color_count[start] -= 1
-        if color_count[start] == 0:
-            all_used += 1
+        remaining_colors[start] -= 1
+        if remaining_colors[start] == 0:
+            colors_all_used += 1
 
     return result
 
